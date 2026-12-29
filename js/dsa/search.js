@@ -73,10 +73,10 @@
     cells.append(car);
   }
 
-  const overview = document.querySelector('.linear-overview');
+  const review = document.querySelector('.linear-review');
   const steps = new Map([
-    [overview, {last: 1, show(step) {
-      overview.classList.toggle('show-disadvantages', step === 1);
+    [review, {last: 1, show(step) {
+      review.classList.toggle('show-disadvantages', step === 1);
     }}],
     [problem, {last: 1, show(step) {
       problem.classList.toggle('found', step === 1);
