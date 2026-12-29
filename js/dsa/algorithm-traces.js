@@ -4,33 +4,32 @@ function algorithmTrace({source, deck, lines, variant, model, configure, integer
   const pseudo = ['Pseudocode', 'Mã giả'];
   if (source.startsWith('bool primeCheck')) model.language = 'C++';
   if (source.startsWith('BinarySearch')) {
-    model.language = pseudo;
+    model.language = '';
     const recursive = source.includes('if (l <=');
     sequence('7,10,15,19,23,28,32,34,42', (array, step) => {
       let l = 0, r = array.length - 1;
-      const stack = [];
-      function show(line, mid, output) {
-        const vars = ['x = 34', 'l = ' + l, 'r = ' + r];
-        if (mid != null) vars.push('mid = ' + mid);
-        step(line, vars, {array, focus:mid, stack, output});
+      function show(line, mid) {
+        const indices = l <= r ? {l, mid, r} : {};
+        step(line, [], {array, focus:mid, indices});
       }
       show(0);
       do {
-        if (recursive) stack.push(`[${l}, ${r}]`);
         if (recursive || l === 0 && r === array.length - 1) show(1);
         show(2);
-        if (l > r) return show(lines.length, null, 'return -1');
+        if (l > r) return show(lines.length);
         const mid = Math.floor((l + r) / 2);
         show(3, mid);
         show(4, mid);
-        if (array[mid] === 34) return show(5, mid, 'return ' + mid);
+        if (array[mid] === 34) return show(5, mid);
         show(7, mid);
         if (array[mid] > 34) {
+          if (recursive) show(8, mid);
           r = mid - 1;
-          show(8, mid);
+          if (!recursive) show(8, mid);
         } else {
+          if (recursive) show(10, mid);
           l = mid + 1;
-          show(10, mid);
+          if (!recursive) show(10, mid);
         }
       } while (true);
     }, true);

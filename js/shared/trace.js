@@ -31,6 +31,8 @@
   }
   function cells(id, values, current, writing) {
     const group = $(id);
+    const indices = steps[position].indices;
+    if (id === 'cells') group.classList.toggle('has-indices', Boolean(indices));
     while (group.childElementCount > values.length) group.lastChild.remove();
     values.forEach((value, i) => {
       const cell = group.children[i] || group.appendChild(document.createElement('span'));
@@ -39,10 +41,13 @@
       const index = document.createElement('small');
       index.textContent = i + steps[position].offset;
       cell.append(index);
-      if (model.indexLabel && i === current) {
+      const labels = indices
+        ? Object.keys(indices).filter(name => indices[name] === i)
+        : model.indexLabel && i === current ? [model.indexLabel] : [];
+      if (labels.length) {
         const label = document.createElement('span');
         label.className = 'index-label';
-        label.textContent = model.indexLabel;
+        label.textContent = labels.join('\n');
         cell.append(label);
       }
       cell.className = i === current ? (writing ? 'write' : 'active') :

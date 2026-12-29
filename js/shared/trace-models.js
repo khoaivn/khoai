@@ -11,7 +11,7 @@ function traceModel(source, deck, variant) {
       const steps = [];
       function step(line, vars = [], options = {}) {
         steps.push({
-          line, vars, output: options.output ?? '', stack: [...(options.stack || [])],
+          line, vars, indices:options.indices, output: options.output ?? '', stack: [...(options.stack || [])],
           offset:options.offset || 0, array: [...(options.array || [])], focus:options.focus, write:options.write
         });
       }
