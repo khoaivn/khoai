@@ -91,17 +91,16 @@
   .search-car { transition: background-color 150ms ease, border-color 150ms ease; }
 }
 
-body[data-presentation] #deck > .slide.linear-review .dsa-columns {
+.linear-overview .search-columns { bottom: 272px }
+.linear-drawbacks {
   position: absolute;
-  inset: 124px 66px 44px;
-  align-content: center;
-  align-items: start;
+  inset: 464px 66px 44px;
 }
-.linear-review h3 { margin: 0 0 20px }
-.linear-review ul { margin: 0; padding-left: 32px }
+.linear-drawbacks h3 { margin: 0 0 20px }
+.linear-drawbacks ul { margin: 0; padding-left: 32px }
 @media screen {
-  .linear-review:not(.show-disadvantages) .dsa-columns > :last-child { visibility: hidden; opacity: 0 }
+  .linear-overview:not(.show-disadvantages) .linear-drawbacks { visibility: hidden; opacity: 0 }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .linear-review .dsa-columns > :last-child { transition: opacity 200ms ease, visibility 200ms }
+  .linear-drawbacks { transition: opacity 200ms ease, visibility 200ms }
 }
