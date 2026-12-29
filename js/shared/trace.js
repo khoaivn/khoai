@@ -52,7 +52,7 @@
     $('prompt').hidden = position !== 0;
     cells('cells', state.array, state.focus, state.write);
     cells('call', state.stack);
-    cells('state', state.vars.map(text));
+    cells('state', model.hideVariables ? [] : state.vars.map(text));
     $('output').textContent = text(state.output);
     for (const row of code.children) row.classList.toggle('active', Number(row.dataset.line) === state.line);
     $('previous').disabled = position === 0;
