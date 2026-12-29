@@ -30,9 +30,7 @@
     else right = mid - 1;
   }
 
-  const linear = document.querySelector('.linear');
   const binary = document.querySelector('.binary');
-  const target = linear.querySelector('.target');
   const problem = document.querySelector('.search-problem');
   const cells = problem.querySelector('.search-cells');
   const colors = {
@@ -78,10 +76,6 @@
   const steps = new Map([
     [problem, {last: 1, show(step) {
       problem.classList.toggle('found', step === 1);
-    }}],
-    [linear, {last: 5, show(step) {
-      target.classList.toggle('scanning', step > 0);
-      target.style.setProperty('--column', step);
     }}],
     [binary, {last: rows.length - 1, show(step) {
       rows.forEach((row, index) => row.classList.toggle('pending', index > step));
