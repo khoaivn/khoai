@@ -7,7 +7,7 @@
 <title>DSA · Search</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="dsa.css?v=lessons">
-<link rel="stylesheet" href="css/search.css?v=linear-review">
+<link rel="stylesheet" href="css/search.css?v=search-review">
 </head>
 <body data-presentation="dsa-search" data-math-output="mathml">
 
@@ -87,7 +87,7 @@
   return -1;
 }</pre>
   </section>
-  <section class="slide linear-review">
+  <section class="slide search-review">
     <h2 data-vi="Tìm kiếm tuần tự">Linear search</h2>
     <div class="dsa-columns dsa-prose">
       <div>
@@ -173,6 +173,27 @@
         l = mid + 1
   return -1</pre>
   </section>
+  <section class="slide search-review">
+    <h2 data-vi="Tìm kiếm nhị phân">Binary search</h2>
+    <div class="dsa-columns dsa-prose">
+      <div>
+        <h3 data-vi="Ưu điểm">Advantages</h3>
+        <ul>
+          <li data-vi="Mỗi lần so sánh chưa tìm thấy giá trị, ta loại được ít nhất một nửa số phần tử còn lại.">Each unsuccessful comparison eliminates at least half of the remaining elements.</li>
+          <li data-vi="Trong ví dụ trước, chỉ cần xét 3 giá trị để tìm thấy 34 trong mảng 9 phần tử.">In the previous example, we checked only 3 of the 9 elements to find 34.</li>
+          <li data-vi="Phù hợp khi cần tìm nhiều lần trên một mảng lớn đã sắp xếp.">Binary search works well for repeated searches on a large sorted array.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-vi="Nhược điểm">Disadvantages</h3>
+        <ul>
+          <li data-vi="Dữ liệu phải có thứ tự. Nếu chỉ tìm một lần, thời gian sắp xếp có thể lâu hơn tìm kiếm tuần tự.">The data must be sorted. For a single search, sorting can take longer than a linear scan.</li>
+          <li data-vi="Khi chèn phần tử vào mảng, có thể phải dịch chuyển nhiều phần tử để giữ đúng thứ tự.">Inserting an element may require shifting many others to keep the array sorted.</li>
+          <li data-vi="Với danh sách liên kết, phải lần theo các liên kết để đến phần tử giữa.">In a linked list, reaching the middle element requires following links.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
   <section class="slide">
     <h2 data-vi="So sánh độ phức tạp">Complexity comparison</h2>
     <table class="comparison">
@@ -190,7 +211,7 @@
   <a href="#1" data-vi="Bài toán">Problem</a>
   <a href="#3" data-vi="Tìm kiếm tuần tự">Linear search</a>
   <a href="#6" data-vi="Tìm kiếm nhị phân">Binary search</a>
-  <a href="#10" data-vi="Độ phức tạp">Complexity</a>
+  <a href="#11" data-vi="Độ phức tạp">Complexity</a>
 </nav>
 <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas><div id="laserPointer" hidden aria-hidden="true"></div>
 
@@ -205,6 +226,6 @@
 <script src="js/remote.js?v=search" defer></script>
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="js/math.js" defer></script>
-<script src="js/dsa/search.js?v=linear-review" defer></script>
+<script src="js/dsa/search.js?v=search-review" defer></script>
 </body>
 </html>

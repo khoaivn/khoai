@@ -73,11 +73,7 @@
     cells.append(car);
   }
 
-  const review = document.querySelector('.linear-review');
   const steps = new Map([
-    [review, {last: 1, show(step) {
-      review.classList.toggle('show-disadvantages', step === 1);
-    }}],
     [problem, {last: 1, show(step) {
       problem.classList.toggle('found', step === 1);
     }}],
@@ -85,6 +81,11 @@
       rows.forEach((row, index) => row.classList.toggle('pending', index > step));
     }}]
   ]);
+  for (const review of document.querySelectorAll('.search-review')) {
+    steps.set(review, {last: 1, show(step) {
+      review.classList.toggle('show-disadvantages', step === 1);
+    }});
+  }
   window.presentationStep = (from, to) => {
     const sequence = steps.get(slides[from]);
     if (!sequence || Math.abs(to - from) !== 1) return false;
