@@ -7,7 +7,7 @@
 <title>DSA · Search</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="dsa.css?v=lessons">
-<link rel="stylesheet" href="css/search.css?v=linear-example">
+<link rel="stylesheet" href="css/search.css?v=linear-review">
 </head>
 <body data-presentation="dsa-search" data-math-output="mathml">
 
@@ -86,6 +86,26 @@
       return i;
   return -1;
 }</pre>
+  </section>
+  <section class="slide linear-review">
+    <h2 data-vi="Tìm kiếm tuần tự – Ưu và nhược điểm">Linear search – Advantages and disadvantages</h2>
+    <div class="dsa-columns dsa-prose">
+      <div>
+        <h3 data-vi="Ưu điểm">Advantages</h3>
+        <ul>
+          <li data-vi="Không cần sắp xếp dữ liệu trước khi tìm.">The data can be in any order.</li>
+          <li data-vi="Dễ cài đặt và chỉ cần một biến để lưu chỉ số đang xét.">The loop is simple to implement and needs only one variable for the current index.</li>
+          <li data-vi="Nếu giá trị cần tìm nằm ở đầu danh sách, chỉ cần một lần so sánh.">If the first element matches, one comparison is enough.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-vi="Nhược điểm">Disadvantages</h3>
+        <ul>
+          <li data-vi="Nếu giá trị cần tìm chỉ nằm ở cuối hoặc không có trong danh sách, phải kiểm tra mọi phần tử.">If only the last element matches or there is no match, the search checks every element.</li>
+          <li data-vi="Mỗi lần tìm lại phải duyệt từ đầu, nên việc tìm kiếm nhiều lần trên danh sách lớn có thể mất nhiều thời gian.">Each search starts at the beginning, so repeated searches on a large list can take a long time.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="slide">
     <h2 data-vi="Bài toán">Problem</h2>
@@ -168,8 +188,8 @@
   <div id="progressFill" aria-hidden="true"></div>
   <a href="#1" data-vi="Bài toán">Problem</a>
   <a href="#3" data-vi="Tìm kiếm tuần tự">Linear search</a>
-  <a href="#5" data-vi="Tìm kiếm nhị phân">Binary search</a>
-  <a href="#9" data-vi="Độ phức tạp">Complexity</a>
+  <a href="#6" data-vi="Tìm kiếm nhị phân">Binary search</a>
+  <a href="#10" data-vi="Độ phức tạp">Complexity</a>
 </nav>
 <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas><div id="laserPointer" hidden aria-hidden="true"></div>
 
@@ -184,6 +204,6 @@
 <script src="js/remote.js?v=search" defer></script>
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="js/math.js" defer></script>
-<script src="js/dsa/search.js?v=linear-example" defer></script>
+<script src="js/dsa/search.js?v=linear-review" defer></script>
 </body>
 </html>

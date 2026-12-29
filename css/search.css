@@ -90,3 +90,18 @@
   .search-result { transition: opacity 200ms ease; }
   .search-car { transition: background-color 150ms ease, border-color 150ms ease; }
 }
+
+body[data-presentation] #deck > .slide.linear-review .dsa-columns {
+  position: absolute;
+  inset: 124px 66px 44px;
+  align-content: center;
+  align-items: start;
+}
+.linear-review h3 { margin: 0 0 20px }
+.linear-review ul { margin: 0; padding-left: 32px }
+@media screen {
+  .linear-review:not(.show-disadvantages) .dsa-columns > :last-child { visibility: hidden; opacity: 0 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .linear-review .dsa-columns > :last-child { transition: opacity 200ms ease, visibility 200ms }
+}
