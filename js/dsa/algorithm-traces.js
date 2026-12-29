@@ -48,9 +48,9 @@ function algorithmTrace({source, deck, lines, variant, model, configure, integer
         const vars = ['x = ' + x, 'i = ' + i];
         step(2, vars, {array, focus:i});
         step(3, [...vars, array[i] + ' == ' + x], {array, focus:i});
-        if (array[i] === x) return step(4, vars, {array, focus:i, output:'return ' + i});
+        if (array[i] === x) return step(4, vars, {array, focus:i, output:search ? '' : 'return ' + i});
       }
-      step(5, ['i = ' + array.length], {array, output:'return -1'});
+      step(5, ['i = ' + array.length], {array, output:search ? '' : 'return -1'});
     });
   } else if (deck === 'dsa-introdution') {
     const insert = /insert/i.test(source);
