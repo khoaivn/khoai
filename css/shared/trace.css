@@ -40,6 +40,13 @@ html[data-dsa-view] body #deck {
   transition: color var(--simulation-duration) ease, border-color var(--simulation-duration) ease;
 }
 #cells > span { margin-top: 26px }
+#cells.has-index-label > span { margin-bottom: 36px }
+#cells .index-label {
+  position: absolute;
+  inset: calc(100% + 4px) 0 auto;
+  text-align: center;
+  line-height: 1.2;
+}
 #cells small { position: absolute; inset: -28px 0 auto; font-size: 18px; color: #526472 }
 #cells > .active, #call span:last-child { color: var(--status-active); border-color: currentColor }
 #cells > .write { color: var(--status-pivot); border-color: currentColor }

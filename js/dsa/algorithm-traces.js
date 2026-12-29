@@ -39,6 +39,7 @@ function algorithmTrace({source, deck, lines, variant, model, configure, integer
     if (search) {
       model.language = '';
       model.hideVariables = true;
+      model.indexLabel = 'i';
     }
     const x = search ? 19 : 5;
     sequence(search ? '34,28,27,7,19,24,29,16' : '3,2,7,4,1,6,9,5', (array, step) => {

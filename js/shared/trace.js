@@ -39,6 +39,12 @@
       const index = document.createElement('small');
       index.textContent = i + steps[position].offset;
       cell.append(index);
+      if (model.indexLabel && i === current) {
+        const label = document.createElement('span');
+        label.className = 'index-label';
+        label.textContent = model.indexLabel;
+        cell.append(label);
+      }
       cell.className = i === current ? (writing ? 'write' : 'active') :
         position === steps.length - 1 ? 'done' : '';
     });
@@ -136,6 +142,7 @@
     const variant = Number($('variant').value || 0);
     const program = lesson.programs[variant];
     model = traceModel(program.source, lesson.deck, variant);
+    $('cells').classList.toggle('has-index-label', Boolean(model.indexLabel));
     listing(program);
     $('inputs').hidden = model.initial == null;
     $('values').value = model.initial ?? '';
