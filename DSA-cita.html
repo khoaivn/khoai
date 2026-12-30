@@ -1,0 +1,247 @@
+<!doctype html>
+<html data-page="deck" lang="vi" data-dsa-view="cita">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DSA — ScaleFairRR">
+<title>DSA · CITA</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="dsa.css?v=lessons">
+<link rel="stylesheet" href="css/cita.css">
+</head>
+<body data-presentation="dsa-cita" data-math-output="mathml">
+
+<header class="toolbar"><a class="brand" href="#1" aria-label="First slide">DSA <span data-vi="Cấu trúc dữ liệu và giải thuật">Data Structures and Algorithms</span></a><div class="tools"><a id="languageToggle" class="library-link" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">EN</a><a class="library-link" href="dsa.html" title="Chọn bài thuyết trình" aria-label="Chọn bài thuyết trình"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/></path></svg></a><button id="remoteBtn" type="button" title="Điều khiển từ xa" aria-label="Điều khiển từ xa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/></rect><path d="M10 18h4"/></path></svg></button><button id="laserBtn" title="Laser pointer (L)" aria-pressed="false" aria-label="Laser pointer (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></path></svg></button><button id="penBtn" aria-keyshortcuts="P" title="Pen (P)" aria-pressed="false" aria-label="Pen (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4L4 16Zm10-10 4 4M4 16l4 4"/></path></svg></button><button id="clearInkBtn" title="Clear drawing on this slide" aria-label="Clear drawing on this slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 14 9-10a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3l-7 8H9l-6-6a1 1 0 0 1 0-1Zm4-4 10 9M14 21h8"/></path></svg></button><button id="overviewBtn" title="Slide overview (O)" aria-label="Slide overview (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/></rect><rect x="14" y="3" width="7" height="7" rx="1"/></rect><rect x="3" y="14" width="7" height="7" rx="1"/></rect><rect x="14" y="14" width="7" height="7" rx="1"/></rect></svg></button><button id="notesBtn" title="Speaker notes (N)" aria-pressed="false" aria-label="Speaker notes (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v14l-5 4H4V3Zm11 18v-5h5M8 7h8M8 11h8M8 15h3"/></path></svg></button><button id="fullBtn" title="Fullscreen (F)" aria-label="Fullscreen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></path></svg></button></div></header>
+<main id="deck" tabindex="-1" aria-label="ScaleFairRR">
+<section class="slide" data-title="Scalable Influence Maximization with Recruitment Costs and Group-Fair Seed Selection" data-vi-title="Tối đa hóa ảnh hưởng trên mạng lớn với chi phí tuyển chọn và hạn ngạch đỉnh nguồn theo nhóm" data-time="—">
+  <h1 data-vi="Tối đa hóa ảnh hưởng trên mạng lớn với chi phí tuyển chọn và hạn ngạch đỉnh nguồn theo nhóm">Scalable Influence Maximization with Recruitment Costs and Group-Fair Seed Selection</h1>
+  <p class="authors">Dung T. Pham · Canh V. Pham · Phong D.T. Nguyen<br><a href="mailto:canh.phamvan@phenikaa-uni.edu.vn">canh.phamvan@phenikaa-uni.edu.vn</a></p>
+  <aside class="speaker-notes"><span data-vi="Dung T. Pham, Canh V. Pham, Phong D.T. Nguyen · ORLab, Phenikaa University · CITA 2027">Dung T. Pham, Canh V. Pham, Phong D.T. Nguyen · ORLab, Phenikaa University · CITA 2027</span></aside>
+</section>
+<section class="slide" data-title="Who should distribute the flyers?" data-vi-title="Chọn ai phát tờ rơi cho khu phố?" data-time="—">
+  <h2 data-vi="Chọn ai phát tờ rơi cho khu phố?">Who should distribute the flyers?</h2>
+  <div class="report">
+    <div> <p data-vi="A tiếp cận hộ 1 và 2. B tiếp cận hộ 2 và 3. Mỗi hộ mới mang lại 1.000 đồng.">A reaches households 1 and 2. B reaches 2 and 3. Each new household brings in 1,000 VND.</p></div>
+    <div class="intro-reveal"> <svg viewBox="0 0 1000 190" aria-hidden="true">
+      <defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#087f81"/></marker></defs>
+      <g stroke="#087f81" stroke-width="2" marker-end="url(#tip)">
+        <path d="M197 85L469 38"/><path d="M197 95H469"/><path d="M803 95H531"/><path d="M803 105L531 152"/>
+      </g>
+      <g stroke="#087f81" stroke-width="2" fill="#e6f3ed">
+        <circle cx="170" cy="95" r="28"/><circle cx="830" cy="95" r="28"/>
+        <circle cx="500" cy="32" r="26"/><circle cx="500" cy="95" r="26" fill="#fef3c7"/><circle cx="500" cy="158" r="26"/>
+      </g>
+      <g text-anchor="middle" fill="#17242e">
+        <text x="170" y="103">A</text><text x="830" y="103">B</text>
+        <text x="500" y="40">1</text><text x="500" y="103">2</text><text x="500" y="166">3</text>
+      </g>
+    </svg></div>
+    <div class="intro-reveal"> <p data-vi="Sau khi thuê A, thuê thêm B chỉ giúp tiếp cận hộ 3. Nếu tiền công của B là 1.500 đồng, lợi ích ròng giảm 500 đồng.">After hiring A, hiring B adds only household 3. If B costs 1,500 VND, net revenue falls by 500 VND.</p></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Chỉ tính mỗi hộ một lần. Ví dụ này minh họa phần tiếp cận trùng lặp.">Count each household only once. This example illustrates overlap.</span></aside>
+</section>
+<section class="slide" data-title="Which positions can stay vacant?" data-vi-title="Có thể bỏ trống những vị trí nào?" data-time="—">
+  <h2 data-vi="Có thể bỏ trống những vị trí nào?">Which positions can stay vacant?</h2>
+  <div class="report">
+    <div> <p data-vi="Giả sử A và B đại diện cho hai khu phố khác nhau. Mỗi khu phố phải có ít nhất một người phát tờ rơi.">Suppose A and B represent different neighborhoods. Each neighborhood must supply at least one distributor.</p></div>
+    <div class="intro-reveal"> <p data-vi="Nếu B là ứng viên duy nhất ở khu phố thứ hai, ta vẫn phải thuê B dù lợi ích ròng giảm.">If B is the only candidate in the second neighborhood, we must hire B even at a loss.</p></div>
+    <div class="intro-reveal"> <p data-vi="Khi cả hai khu phố đã đủ số người tối thiểu, ta có thể để trống các vị trí còn lại.">Once both minimum quotas are met, we can leave additional positions vacant.</p></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Hạn ngạch áp dụng cho người phát tờ rơi, không áp dụng cho người nhận.">Quotas apply to recruiters, not recipients.</span></aside>
+</section>
+<section class="slide" data-title="Net influence under group quotas" data-vi-title="Ảnh hưởng ròng với hạn ngạch theo nhóm" data-time="—">
+  <h2 data-vi="Ảnh hưởng ròng với hạn ngạch theo nhóm">Net influence under group quotas</h2>
+  <div class="report">
+    <div> <p data-vi="Chọn tập đỉnh nguồn S. Độ lan truyền kỳ vọng tính cả các đỉnh nguồn. Mỗi đỉnh được chọn đều có chi phí tuyển chọn.">Choose a seed set S. Its expected spread includes the seeds themselves. Each selected vertex incurs a recruitment cost.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="\max_S\;\pi(S)=\sigma(S)-\sum_{v\in S}c_v">\max_S\;\pi(S)=\sigma(S)-\sum_{v\in S}c_v</div></div>
+    <div class="intro-reveal"> <p data-vi="Mỗi nhóm quy định số đỉnh nguồn tối thiểu và tối đa của nhóm mình.">Each group sets a lower and an upper bound on its number of seeds.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="\ell_i\leq |S\cap C_i|\leq u_i\qquad (i=1,\ldots,g)">\ell_i\leq |S\cap C_i|\leq u_i\qquad (i=1,\ldots,g)</div></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Các nhóm tạo thành một phân hoạch của tập đỉnh. Một nghiệm hợp lệ có thể có ảnh hưởng ròng âm.">The groups partition the vertices. A feasible solution can have negative net influence.</span></aside>
+</section>
+<section class="slide" data-title="Independent cascades" data-vi-title="Mô hình lan truyền độc lập" data-time="—">
+  <h2 data-vi="Mô hình lan truyền độc lập">Independent cascades</h2>
+  <div class="report">
+    <div> <p data-vi="Mỗi đỉnh vừa kích hoạt có một cơ hội độc lập để kích hoạt từng đỉnh kề đi ra chưa hoạt động.">Each newly active vertex gets one independent chance to activate each inactive out-neighbor.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="A\xrightarrow{\;0.6\;}2\xleftarrow{\;0.5\;}B">A\xrightarrow{\;0.6\;}2\xleftarrow{\;0.5\;}B</div></div>
+    <div class="intro-reveal"> <p data-vi="Nếu A và B là đỉnh nguồn, đỉnh 2 chỉ còn bất hoạt khi cả hai lần thử đều thất bại.">If A and B are seeds, vertex 2 stays inactive only if both attempts fail.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="1-(1-0.6)(1-0.5)=0.8">1-(1-0.6)(1-0.5)=0.8</div></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Hai cung tới đỉnh 2 truyền độc lập.">The two incoming arcs transmit independently.</span></aside>
+</section>
+<section class="slide" data-title="Estimating spread with RR sets" data-vi-title="Ước lượng độ lan truyền bằng tập RR" data-time="—">
+  <h2 data-vi="Ước lượng độ lan truyền bằng tập RR">Estimating spread with RR sets</h2>
+  <div class="report">
+    <div> <p data-vi="Chọn đều một đỉnh đích. Giữ từng cung độc lập theo xác suất truyền của cung đó. Từ đích, đi ngược theo các cung được giữ.">Sample a target uniformly. Keep each arc independently with its transmission probability. Follow retained arcs backwards from the target.</p></div>
+    <div class="intro-reveal"> <p data-vi="Tập RR gồm đích và mọi đỉnh có đường đi tới đích. Tập nguồn phủ R khi có ít nhất một đỉnh nguồn thuộc R.">The reverse-reachable set R contains the target and every vertex that can reach it. A seed set covers R if it reaches the target.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="\Pr[S\cap R\ne\varnothing]=\frac{\sigma(S)}{n}">\Pr[S\cap R\ne\varnothing]=\frac{\sigma(S)}{n}</div></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="\widehat\sigma_T(S)=\frac nT\sum_{j=1}^T\mathbf 1[S\cap R_j\ne\varnothing]">\widehat\sigma_T(S)=\frac nT\sum_{j=1}^T\mathbf 1[S\cap R_j\ne\varnothing]</div></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Với đích chọn đều, xác suất phủ bằng độ lan truyền kỳ vọng chia cho n.">For a uniform target, the hit probability equals expected spread divided by n.</span></aside>
+</section>
+<section class="slide" data-title="How much does B add after A?" data-vi-title="Sau A, B đóng góp thêm bao nhiêu?" data-time="—">
+  <h2 data-vi="Sau A, B đóng góp thêm bao nhiêu?">How much does B add after A?</h2>
+  <div class="report">
+    <div> <table>
+      <tr><th data-vi="Đích">Target</th><th data-vi="Tập RR">RR set</th><th data-vi="A phủ">Covered by A</th><th data-vi="B phủ thêm">New with B</th></tr>
+      <tr><td data-vi="1">1</td><td data-vi="{1, A}">{1, A}</td><td data-vi="✓">✓</td><td data-vi="—">—</td></tr>
+      <tr><td data-vi="2">2</td><td data-vi="{2, A, B}">{2, A, B}</td><td data-vi="✓">✓</td><td data-vi="—">—</td></tr>
+      <tr><td data-vi="3">3</td><td data-vi="{3, B}">{3, B}</td><td data-vi="—">—</td><td data-vi="✓">✓</td></tr>
+      <tr><td data-vi="B">B</td><td data-vi="{B}">{B}</td><td data-vi="—">—</td><td data-vi="✓">✓</td></tr>
+    </table></div>
+    <div class="intro-reveal"> <p data-vi="B xuất hiện trong ba mẫu. A đã phủ mẫu thứ hai nên chỉ hai mẫu đóng góp vào phần tăng thêm.">B occurs in three samples. A already covers the second, so only two count toward the gain.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="\widehat\sigma_4(\{A,B\})-\widehat\sigma_4(\{A\})=\tfrac54\,(4-2)=2.5">\widehat\sigma_4(\{A,B\})-\widehat\sigma_4(\{A\})=\tfrac54\,(4-2)=2.5</div></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Dùng năm đỉnh của ví dụ phát tờ rơi. Mỗi hàng là một lần lấy mẫu độc lập.">Use the five vertices of the flyer example. Each row is a separate draw.</span></aside>
+</section>
+<section class="slide" data-title="Which candidate wins the next position?" data-vi-title="Ai được chọn ở lượt tiếp theo?" data-time="—">
+  <h2 data-vi="Ai được chọn ở lượt tiếp theo?">Which candidate wins the next position?</h2>
+  <div class="report">
+    <div> <p data-vi="Xét các nhóm theo thứ tự cố định. Đếm số tập RR chưa phủ chứa ứng viên v, rồi lấy mức tăng ước lượng trừ hai lần chi phí đã điều chỉnh.">Process groups in a fixed order. Count the uncovered RR sets containing each candidate v, then subtract twice the adjusted cost from the estimated gain.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="h_v=|\{j:v\in R_j,\ R_j\cap S=\varnothing\}|,\quad d_v=(1+\eta)c_v">h_v=|\{j:v\in R_j,\ R_j\cap S=\varnothing\}|,\quad d_v=(1+\eta)c_v</div></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="\mathrm{score}(v)=\frac nT h_v-2d_v">\mathrm{score}(v)=\frac nT h_v-2d_v</div></div>
+    <div class="intro-reveal"> <p data-vi="Chọn điểm cao nhất đến khi đủ hạn ngạch tối thiểu. Sau đó chỉ chọn điểm dương và dừng khi nhóm đạt mức tối đa.">Take the highest score until the minimum is met. Then accept only positive scores, up to the group maximum.</p></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Hệ số hai thuộc quy tắc tham lam. Hàm mục tiêu chỉ trừ chi phí một lần.">The factor two belongs to the greedy rule. The objective charges each cost once.</span></aside>
+</section>
+<section class="slide" data-title="When does B lose the last position?" data-vi-title="Khi nào B không được chọn vào vị trí cuối?" data-time="—">
+  <h2 data-vi="Khi nào B không được chọn vào vị trí cuối?">When does B lose the last position?</h2>
+  <div class="report">
+    <div> <p data-vi="Sau khi chọn A, mức tăng ước lượng từ B là 2,5. Giả sử nhóm còn một vị trí.">After A, the estimated gain from B is 2.5. Suppose the group has one position left.</p></div>
+    <div class="intro-reveal"> <table>
+      <tr><th data-vi="Chi phí đã điều chỉnh">Adjusted cost</th><th data-vi="Điểm">Score</th><th data-vi="Đã đủ tối thiểu">Minimum met</th><th data-vi="Chưa đủ tối thiểu">Minimum unmet</th></tr>
+      <tr><td data-vi="1.00">1.00</td><td data-vi="0.50">0.50</td><td data-vi="Chọn B">Select B</td><td data-vi="Chọn B">Select B</td></tr>
+      <tr><td data-vi="1.25">1.25</td><td data-vi="0">0</td><td data-vi="Dừng">Stop</td><td data-vi="Chọn B">Select B</td></tr>
+      <tr><td data-vi="1.50">1.50</td><td data-vi="−0.50">−0.50</td><td data-vi="Dừng">Stop</td><td data-vi="Chọn B">Select B</td></tr>
+    </table></div>
+    <div class="intro-reveal"> <p data-vi="Khi điểm bằng 0, thuật toán ưu tiên để trống vị trí nếu đã đủ hạn ngạch tối thiểu.">At a score of zero, leaving an optional position vacant breaks the tie.</p></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Giữ nguyên các mẫu và chỉ thay đổi chi phí đã điều chỉnh.">Keep the samples fixed and vary only the adjusted cost.</span></aside>
+</section>
+<section class="slide" data-title="One scan per group" data-vi-title="Mỗi nhóm chỉ cần quét một lần" data-time="—">
+  <h2 data-vi="Mỗi nhóm chỉ cần quét một lần">One scan per group</h2>
+  <div class="report">
+    <div> <p data-vi="Mỗi mẫu vừa được phủ làm giảm một đơn vị trong bộ đếm của từng ứng viên thuộc mẫu. Trước khi quét nhóm, liệt kê mọi điểm có thể có.">Each newly covered sample reduces the count of every candidate it contains by one. List all possible scores before scanning the group.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="w=n/T,\quad \gamma_v=2d_v/w,\quad k-\gamma_v\quad(k=h_v,\ldots,0)">w=n/T,\quad \gamma_v=2d_v/w,\quad k-\gamma_v\quad(k=h_v,\ldots,0)</div></div>
+    <div class="intro-reveal"> <table>
+      <tr><th data-vi="Ứng viên">Candidate</th><th data-vi="Bộ đếm ban đầu">Initial count</th><th data-vi="Mức trừ">Cost penalty</th><th data-vi="Điểm có thể có">Possible scores</th></tr>
+      <tr><td data-vi="A">A</td><td data-vi="3">3</td><td data-vi="1.2">1.2</td><td data-vi="1.8, 0.8, −0.2, −1.2">1.8, 0.8, −0.2, −1.2</td></tr>
+      <tr><td data-vi="B">B</td><td data-vi="2">2</td><td data-vi="0.5">0.5</td><td data-vi="1.5, 0.5, −0.5">1.5, 0.5, −0.5</td></tr>
+    </table></div>
+    <div class="intro-reveal"> <p data-vi="Quét theo điểm giảm dần. Nếu A phủ một mẫu chung với B, bỏ qua điểm cũ 1,5 của B và dùng 0,5.">Scan in descending order. If A covers one sample shared with B, skip B’s stale score of 1.5 and use 0.5.</p></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Khi bằng điểm, xét mã đỉnh. Số mẫu chưa phủ không bao giờ tăng.">Break ties by vertex ID. Counts never increase.</span></aside>
+</section>
+<section class="slide" data-title="Cost of indexed selection" data-vi-title="Độ phức tạp của bước chọn bằng chỉ mục" data-time="—">
+  <h2 data-vi="Độ phức tạp của bước chọn bằng chỉ mục">Cost of indexed selection</h2>
+  <div class="report">
+    <div> <p data-vi="Danh sách đảo của mỗi đỉnh lưu các mẫu chứa đỉnh đó. Khi một mẫu được phủ lần đầu, cập nhật các đỉnh trong mẫu đúng một lần.">An inverted list maps each vertex to the samples containing it. When a sample is first covered, update its vertices once.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="I=\sum_{j=1}^{T}|R_j|">I=\sum_{j=1}^{T}|R_j|</div></div>
+    <div class="intro-reveal"> <p data-vi="Các điểm của cùng một đỉnh có chung phần lẻ. Sắp xếp các phần lẻ một lần rồi phân nhóm điểm theo phần nguyên.">Scores of one vertex share a fractional part. Sort these fractions once and group the scores by integer level.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="O\!\left(n\log(n+1)+T+I\right)">O\!\left(n\log(n+1)+T+I\right)</div></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Cận này chưa tính việc sinh mẫu RR và kiểm định.">This bound excludes RR generation and validation.</span></aside>
+</section>
+<section class="slide" data-title="When can ScaleFairRR stop early?" data-vi-title="Khi nào ScaleFairRR có thể dừng sớm?" data-time="—">
+  <h2 data-vi="Khi nào ScaleFairRR có thể dừng sớm?">When can ScaleFairRR stop early?</h2>
+  <div class="report">
+    <div> <p data-vi="Tăng số mẫu huấn luyện đến ngưỡng N định trước. Tại mỗi mốc trước N, chọn tập nguồn từ các mẫu hiện có.">Grow the training sample up to a fixed cap N. At each earlier checkpoint, select seeds using the current sample.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="\lceil n/4\rceil\quad\longrightarrow\quad n\quad\longrightarrow\quad 4n\quad\longrightarrow\quad 16n">\lceil n/4\rceil\quad\longrightarrow\quad n\quad\longrightarrow\quad 4n\quad\longrightarrow\quad 16n</div></div>
+    <div class="intro-reveal"> <p data-vi="Bộ đếm đầu và cuối cho cận trên của giá trị đối chứng. Mẫu độc lập cho cận dưới của ảnh hưởng ròng của tập đã chọn.">Initial and final counts bound competing solutions from above. Independent samples bound the selected set’s net influence from below.</p></div>
+    <div class="intro-reveal"> <p data-vi="Thử các hệ số từ lớn đến nhỏ. Dừng khi cận dưới đạt cận trên tương ứng. Tại N, dùng bảo đảm cơ bản.">Test coefficients from largest to smallest. Stop when the lower bound reaches the corresponding upper bound. At N, use the base guarantee.</p></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Tại mỗi mốc, dùng lại mẫu huấn luyện và lấy một lô kiểm định mới cùng kích thước.">At each checkpoint, reuse training samples and draw a fresh validation batch of the same size.</span></aside>
+</section>
+<section class="slide" data-title="What does the guarantee cover?" data-vi-title="Bảo đảm áp dụng cho đại lượng nào?" data-time="—">
+  <h2 data-vi="Bảo đảm áp dụng cho đại lượng nào?">What does the guarantee cover?</h2>
+  <div class="report">
+    <div> <p data-vi="Với xác suất ít nhất 1 − δ, bất đẳng thức sau đúng với mọi tập nguồn hợp lệ Y.">With probability at least 1 − δ, the following bound holds for every feasible seed set Y.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="\pi(S)\geq (\tfrac12-\epsilon)\,\sigma(Y)-c(Y)">\pi(S)\geq (\tfrac12-\epsilon)\,\sigma(Y)-c(Y)</div></div>
+    <div class="intro-reveal"> <p data-vi="Với ε = 0,1, nếu tập đối chứng có độ lan truyền 100 và chi phí 30 thì cận dưới bằng 10.">For ε = 0.1, a competing set with spread 100 and cost 30 gives a lower bound of 10.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="0.4\times100-30=10">0.4\times100-30=10</div></div>
+    <div class="intro-reveal"> <p data-vi="Chi phí được trừ toàn bộ. Tập đối chứng có chi phí cao có thể cho cận âm.">The full cost is deducted. An expensive comparator can give a negative bound.</p></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Hệ số chỉ áp dụng cho độ lan truyền. Kiểm định độc lập có thể chứng nhận hệ số lớn hơn.">The coefficient applies only to spread. Independent validation may certify a larger coefficient.</span></aside>
+</section>
+<section class="slide" data-title="Seven experimental settings" data-vi-title="Bảy cấu hình thực nghiệm" data-time="—">
+  <h2 data-vi="Bảy cấu hình thực nghiệm">Seven experimental settings</h2>
+  <div class="report">
+    <div> <table>
+      <tr><th data-vi="Mạng">Network</th><th data-vi="Đỉnh">Vertices</th><th data-vi="Cung">Arcs</th><th data-vi="Cấu hình">Settings</th></tr>
+      <tr><td data-vi="DBLP">DBLP</td><td data-vi="317,080">317,080</td><td data-vi="2,099,732">2,099,732</td><td data-vi="3">3</td></tr>
+      <tr><td data-vi="YouTube">YouTube</td><td data-vi="1,134,890">1,134,890</td><td data-vi="5,975,248">5,975,248</td><td data-vi="4">4</td></tr>
+    </table></div>
+    <div class="intro-reveal"> <p data-vi="Chia các đỉnh theo bậc thành 16 nhóm có kích thước gần bằng nhau. Mỗi nhóm đóng góp từ 8 đến 128 đỉnh nguồn.">Split vertices by degree into 16 groups of similar size. Each group contributes 8 to 128 seeds.</p></div>
+    <div class="intro-reveal"> <div class="dsa-formula" data-tex="\epsilon=0.1,\quad\eta=1/9,\quad\delta=0.05">\epsilon=0.1,\quad\eta=1/9,\quad\delta=0.05</div></div>
+    <div class="intro-reveal"> <p data-vi="Chạy mỗi cấu hình năm lần. Trong mỗi lần chạy, đánh giá ba phương pháp trên cùng 500.000 mẫu RR mới.">Run each setting five times. Evaluate the three methods on the same 500,000 new RR samples per run.</p></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Mỗi cạnh vô hướng tạo thành hai cung. Các nhóm xếp theo bậc tăng dần.">Each undirected edge becomes two arcs. Groups follow increasing degree.</span></aside>
+</section>
+<section class="slide" data-title="How are the baselines matched?" data-vi-title="Hai phương pháp đối chứng chọn bao nhiêu đỉnh?" data-time="—">
+  <h2 data-vi="Hai phương pháp đối chứng chọn bao nhiêu đỉnh?">How are the baselines matched?</h2>
+  <div class="report">
+    <div> <p data-vi="Degree chọn các đỉnh bậc cao nhất trong từng nhóm, với số lượng bằng số đỉnh ScaleFairRR chọn ở nhóm đó.">Degree takes the highest-degree vertices in each group, matching the number chosen by ScaleFairRR in that group.</p></div>
+    <div class="intro-reveal"> <p data-vi="OPIM-C chọn cùng tổng số đỉnh nguồn. Cả 35 nghiệm ban đầu đều vi phạm hạn ngạch nhóm.">OPIM-C matches the total number of seeds. All 35 initial solutions violated group quotas.</p></div>
+    <div class="intro-reveal"> <p data-vi="OPIM-C-Q chọn lại trên cùng các mẫu, bỏ qua nhóm đã đầy và giữ chỗ cho nhóm chưa đủ số lượng tối thiểu.">OPIM-C-Q reruns selection on the same samples, skipping full groups and reserving positions for unmet minima.</p></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Chứng nhận gốc của OPIM-C không còn áp dụng cho OPIM-C-Q.">The original OPIM-C certificate does not carry over to OPIM-C-Q.</span></aside>
+</section>
+<section class="slide" data-title="DBLP: the advantage depends on transmission" data-vi-title="DBLP: mức cải thiện phụ thuộc vào khả năng lan truyền" data-time="—">
+  <h2 data-vi="DBLP: mức cải thiện phụ thuộc vào khả năng lan truyền">DBLP: the advantage depends on transmission</h2>
+  <div class="report">
+    <div> <p data-vi="Khi các nguồn có trọng số bằng nhau, mức tăng tương đối của ảnh hưởng ròng trung bình giảm khi khả năng lan truyền tăng.">With equal source weights, the relative gain in mean net influence shrinks as transmission increases.</p></div>
+    <div class="intro-reveal"> <table>
+      <tr><th data-vi="λ">λ</th><th data-vi="OPIM-C-Q">OPIM-C-Q</th><th data-vi="ScaleFairRR">ScaleFairRR</th><th data-vi="Mức tăng">Gain</th></tr>
+      <tr><td data-vi="0.6">0.6</td><td data-vi="4,706">4,706</td><td data-vi="5,302">5,302</td><td data-vi="12.66%">12.66%</td></tr>
+      <tr><td data-vi="1.0">1.0</td><td data-vi="14,739">14,739</td><td data-vi="14,762">14,762</td><td data-vi="0.15%">0.15%</td></tr>
+    </table></div>
+    <div class="intro-reveal"> <p data-vi="Với λ = 1, ScaleFairRR thắng ba trong năm cặp chạy. Độ lan truyền trung bình chỉ chênh 19 đỉnh.">At λ = 1, ScaleFairRR wins three of five paired runs. Mean spread differs by only 19 vertices.</p></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Bảng trình bày ảnh hưởng ròng trung bình của năm lần chạy.">The table reports mean net influence over five runs.</span></aside>
+</section>
+<section class="slide" data-title="YouTube: higher costs leave positions vacant" data-vi-title="YouTube: chi phí tăng khiến nhiều vị trí bị bỏ trống" data-time="—">
+  <h2 data-vi="YouTube: chi phí tăng khiến nhiều vị trí bị bỏ trống">YouTube: higher costs leave positions vacant</h2>
+  <div class="report">
+    <div> <p data-vi="Ảnh hưởng ròng trung bình của ScaleFairRR theo hệ số chi phí tuyển chọn tại λ = 0,6">Mean net influence of ScaleFairRR at λ = 0.6, by recruitment cost multiplier</p></div>
+    <div class="intro-reveal"> <div class="cost-bars"><div><span>×1</span><i style="width:74.29%"></i><span>89,145</span></div><div><span>×4</span><i style="width:65.55%"></i><span>78,659</span></div><div><span>×16</span><i style="width:49.44%"></i><span>59,324</span></div></div></div>
+    <div class="intro-reveal"> <p data-vi="Khi chi phí tăng gấp 4, cả 2.048 vị trí vẫn được lấp đầy. Độ lan truyền trung bình thay đổi dưới 0,2%.">At four times the cost, all 2,048 positions are still filled. Mean spread changes by less than 0.2%.</p></div>
+    <div class="intro-reveal"> <p data-vi="Khi chi phí tăng gấp 16, chỉ còn 234–245 đỉnh nguồn được chọn. Mọi nhóm vẫn đáp ứng hạn ngạch.">At sixteen times the cost, only 234–245 seeds are selected. Every group still meets its quota.</p></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Khi chi phí tăng 16 lần, Degree đạt 53.888 và OPIM-C-Q đạt 54.380.">At sixteenfold cost, Degree scores 53,888 and OPIM-C-Q scores 54,380.</span></aside>
+</section>
+<section class="slide" data-title="What the experiments establish" data-vi-title="Kết luận từ thực nghiệm" data-time="—">
+  <h2 data-vi="Kết luận từ thực nghiệm">What the experiments establish</h2>
+  <div class="report">
+    <div> <p data-vi="Cả 105 tập kết quả đều đạt hạn ngạch. ScaleFairRR có ảnh hưởng ròng cao hơn Degree trong 35/35 lần chạy và cao hơn OPIM-C-Q trong 33/35 lần.">All 105 final sets met the quotas. ScaleFairRR achieved higher net influence than Degree in 35 of 35 runs and than OPIM-C-Q in 33 of 35.</p></div>
+    <div class="intro-reveal"> <p data-vi="Cả 35 lần chạy ScaleFairRR đều dừng sớm. Trung vị tổng thời gian nằm trong khoảng 0,954–1,696 giây trên DBLP và 1,991–2,530 giây trên YouTube.">All 35 ScaleFairRR runs stopped early. Median total time ranged from 0.954 to 1.696 seconds on DBLP and 1.991 to 2.530 seconds on YouTube.</p></div>
+    <div class="intro-reveal"> <p data-vi="Khi biết trước số đỉnh cần chọn, cả hai phương pháp đối chứng đều chạy nhanh hơn tính theo trung bình. Nghiên cứu dùng chi phí giả lập và chia nhóm theo bậc.">Given the seed counts, both baselines were faster on average. The study used synthetic costs and degree-based groups.</p></div>
+  </div>
+  <aside class="speaker-notes"><span data-vi="Nguồn: OPIM-master/latex/cita2027/results.tex">Source: OPIM-master/latex/cita2027/results.tex</span></aside>
+</section>
+</main>
+<aside id="notesPanel" hidden aria-label="Speaker notes"><div class="notes-header"><strong>Speaker notes</strong><span id="slideTime"></span><button id="closeNotes" aria-label="Close notes">×</button></div><p id="noteText"></p></aside>
+<div id="overview" hidden role="dialog" aria-modal="true" aria-label="Slide overview"><div class="overview-head"><h2>Slide overview</h2><button id="closeOverview">Close ×</button></div><div id="overviewGrid"></div></div>
+<footer class="controls"><span id="sectionLabel"></span><div><button id="prevBtn" aria-label="Previous slide">←</button><span id="counter" aria-live="polite"></span><button id="nextBtn" aria-label="Next slide">→</button></div><span class="keyboard-hint">← → navigate <span>·</span> N notes <span>·</span> F fullscreen</span></footer>
+<nav class="presentation-sections" aria-label="Presentation sections" data-vi-label="Các phần của bài trình chiếu">
+  <div id="progressFill" aria-hidden="true"></div>
+  <a href="#1" data-vi="Giới thiệu">Introduction</a>
+  <a href="#4" data-vi="Phương pháp thực nghiệm">Experimental method</a>
+  <a href="#8" data-vi="Phương pháp ước lượng">Estimation method</a>
+</nav>
+<canvas id="annotationCanvas" aria-label="Slide annotations"></canvas><div id="laserPointer" hidden aria-hidden="true"></div>
+
+<dialog id="remoteDialog" class="remote-login-dialog"><button id="remoteClose" aria-label="Đóng">×</button><div id="remoteInternal" hidden><h2>Điều khiển từ xa</h2>
+<div id="remoteSetup"><label for="databaseUrl">Firebase Database URL</label><input id="databaseUrl" type="url"><button id="remoteStart">Kết nối lại</button></div>
+<div id="remoteConnection" hidden><label for="remoteLink">Liên kết dùng trên điện thoại hoặc máy tính</label><input id="remoteLink" readonly><button id="remoteCopy">Sao chép liên kết</button><a id="remoteOpen" target="_blank" rel="noopener">Mở điều khiển trên máy tính</a><button id="remoteStop">Ngắt kết nối</button></div><p id="remoteStatus" role="status"></p></div></dialog>
+<script src="js/translations.js" defer></script>
+<script src="js/shared/layout.js?v=content" defer></script>
+<script src="js/shared/code-slides.js" defer></script>
+<script src="presentation.js?v=lessons" defer></script>
+<script src="js/remote.js" defer></script>
+<script src="assets/katex/katex.min.js" defer></script>
+<script src="js/math.js" defer></script>
+<script src="js/shared/reveals.js?v=content" defer></script>
+<script src="js/shared/highlight.js?v=cpp" defer></script>
+<script src="dsa.js" defer></script>
+</body>
+</html>

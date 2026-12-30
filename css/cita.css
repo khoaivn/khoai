@@ -1,0 +1,20 @@
+#deck .report {
+  display: grid;
+  align-content: center;
+  gap: 20px;
+  height: 550px;
+  font-size: 30px;
+  line-height: 1.35;
+}
+#deck .report p { margin: 0; font: inherit }
+#deck .report table { width: 100% }
+#deck .report svg { display: block; width: 100%; font-size: 24px }
+.cost-bars > div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 52px;
+  font-size: 26px;
+}
+.cost-bars span:first-child { width: 64px; text-align: right }
+.cost-bars i { height: 30px; background: var(--teal) }
