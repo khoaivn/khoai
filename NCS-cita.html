@@ -49,15 +49,37 @@
   </div>
   <aside class="speaker-notes"><span data-vi="Hạn ngạch áp dụng cho người phát tờ rơi, không áp dụng cho người nhận.">Quotas apply to recruiters, not recipients.</span></aside>
 </section>
-<section class="slide" data-title="Net influence under group quotas" data-vi-title="Ảnh hưởng ròng với hạn ngạch theo nhóm" data-time="—">
-  <h2 data-vi="Ảnh hưởng ròng với hạn ngạch theo nhóm">Net influence under group quotas</h2>
-  <div class="report">
-    <div> <p data-vi="Chọn tập đỉnh nguồn S. Độ lan truyền kỳ vọng tính cả các đỉnh nguồn. Mỗi đỉnh được chọn đều có chi phí tuyển chọn.">Choose a seed set S. Its expected spread includes the seeds themselves. Each selected vertex incurs a recruitment cost.</p></div>
-    <div class="intro-reveal"> <div class="dsa-formula" data-tex="\max_S\;\pi(S)=\sigma(S)-\sum_{v\in S}c_v">\max_S\;\pi(S)=\sigma(S)-\sum_{v\in S}c_v</div></div>
-    <div class="intro-reveal"> <p data-vi="Mỗi nhóm quy định số đỉnh nguồn tối thiểu và tối đa của nhóm mình.">Each group sets a lower and an upper bound on its number of seeds.</p></div>
-    <div class="intro-reveal"> <div class="dsa-formula" data-tex="\ell_i\leq |S\cap C_i|\leq u_i\qquad (i=1,\ldots,g)">\ell_i\leq |S\cap C_i|\leq u_i\qquad (i=1,\ldots,g)</div></div>
+<section class="slide" data-title="Problem definition" data-vi-title="Định nghĩa bài toán" data-time="1:15">
+  <h2 data-vi="Định nghĩa bài toán">Problem definition</h2>
+  <div class="formulation">
+    <div>
+      <p><span data-vi="Cho đồ thị có hướng">Given a directed graph</span> <span data-tex="G=(V,E)"></span>, <span data-vi="chia">partition</span> <span data-tex="V"></span> <span data-vi="thành các nhóm rời nhau">into disjoint groups</span> <span data-tex="C_1,\ldots,C_K."></span></p>
+      <p><span data-vi="Nhóm">Group</span> <span data-tex="C_i"></span> <span data-vi="có hạn ngạch nguyên">has integer quotas</span> <span data-tex="0\le\ell_i\le u_i\le |C_i|."></span></p>
+      <p><span data-vi="Chi phí chọn đỉnh">The cost of selecting vertex</span> <span data-tex="v"></span> <span data-vi="là">is</span> <span data-tex="c_v\ge 0."></span></p>
+      <div class="intro-reveal">
+        <p><span data-tex="\sigma(S)"></span> <span data-vi="là số đỉnh được kích hoạt kỳ vọng, kể cả các đỉnh nguồn.">is the expected number of active vertices, including the seeds.</span></p>
+        <ul>
+          <li><span data-vi="Chuẩn hóa">Normalized</span> <span data-tex="\sigma(\varnothing)=0"></span></li>
+          <li><span data-vi="Đơn điệu">Monotone</span> <span data-tex="A\subseteq B\Rightarrow\sigma(A)\le\sigma(B)"></span></li>
+          <li><span data-vi="Lợi ích biên giảm dần (submodular)">Diminishing returns (submodular)</span>
+            <div data-tex="A\subseteq B,\ v\notin B\Rightarrow\Delta\sigma(v\mid A)\ge\Delta\sigma(v\mid B)"></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="intro-reveal">
+        <p><span data-vi="Tìm tập đỉnh nguồn">Find a seed set</span> <span data-tex="S\subseteq V"></span> <span data-vi="thỏa mãn hạn ngạch của từng nhóm">that satisfies each group’s quotas</span></p>
+        <div data-tex="\ell_i\le |S\cap C_i|\le u_i,\quad i=1,\ldots,K."></div>
+      </div>
+      <div class="intro-reveal">
+        <p data-vi="Mục tiêu là tối đa hóa ảnh hưởng ròng.">Maximize net influence.</p>
+        <div data-tex="\displaystyle\max_{S}\;\pi(S),\quad \pi(S)=\left\{\sigma(S)-\sum_{v\in S}c_v\right\}."></div>
+      </div>
+      <p class="intro-reveal" data-vi="Ảnh hưởng ròng vẫn có tính submodular nhưng có thể âm và không đơn điệu. Chọn thêm một đỉnh làm giảm ảnh hưởng ròng nếu chi phí vượt quá độ lan truyền tăng thêm.">Net influence remains submodular but can be negative and nonmonotone. Adding a seed reduces net influence when its cost exceeds the extra spread.</p>
+    </div>
   </div>
-  <aside class="speaker-notes"><span data-vi="Các nhóm tạo thành một phân hoạch của tập đỉnh. Một nghiệm hợp lệ có thể có ảnh hưởng ròng âm.">The groups partition the vertices. A feasible solution can have negative net influence.</span></aside>
+  <aside class="speaker-notes"><span data-vi="Δσ(v | A) là độ lan truyền tăng thêm khi chọn v sau A. Chi phí của v không đổi nên trừ chi phí này ở cả hai vế vẫn giữ tính lợi ích biên giảm dần.">Δσ(v | A) is the extra spread from adding v to A. Subtracting the same cost on both sides preserves diminishing returns.</span></aside>
 </section>
 <section class="slide" data-title="Independent cascades" data-vi-title="Mô hình lan truyền độc lập" data-time="—">
   <h2 data-vi="Mô hình lan truyền độc lập">Independent cascades</h2>
