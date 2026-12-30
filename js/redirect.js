@@ -9,13 +9,14 @@ if (document.documentElement.dataset.page === 'redirect') {
     'LTC-arrays.html', 'LTC-control.html', 'LTC-data-types.html', 'LTC-file.html',
     'LTC-functions.html', 'LTC-operators.html', 'LTC-pointers.html',
     'LTC-struct.html', 'LTC-introduction.html',
-    'NCS-Csonet2026.html', 'NCS-Csonet2026-note.html', 'NCS-fairIM.html',
+    'NCS-Csonet2026.html', 'NCS-Csonet2026-note.html', 'NCS-fairIM.html', 'NCS-cita.html',
     'NCS-Soict2026.html', 'NCS-Soict2026-note.html',
     'assets/code-simulation.html', 'assets/dsa-linked-lists/simulation.html',
     'assets/dsa-sort/counting-simulation/index.html',
     'assets/dsa-sort/selection-simulation/index.html'
   ];
   const aliases = new Map([
+    ['dsa-cita.html', 'NCS-cita.html'],
     ['ncs-soict.html', 'NCS-Soict2026.html'],
     ['ncs-soict-note.html', 'NCS-Soict2026-note.html'],
     ['ltc-arrays-2.html', 'LTC-arrays.html'],
