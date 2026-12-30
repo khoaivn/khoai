@@ -53,11 +53,13 @@
   <h2 data-vi="Định nghĩa bài toán">Problem definition</h2>
   <div class="formulation">
     <div>
-      <p><span data-vi="Cho đồ thị có hướng">Given a directed graph</span> <span data-tex="G=(V,E)"></span>, <span data-vi="chia">partition</span> <span data-tex="V"></span> <span data-vi="thành các nhóm rời nhau">into disjoint groups</span> <span data-tex="C_1,\ldots,C_K."></span></p>
+      <p><span data-vi="Đồ thị có hướng">Directed graph</span> <span data-tex="G=(V,E),\ V=C_1\sqcup\cdots\sqcup C_K."></span></p>
       <p><span data-vi="Nhóm">Group</span> <span data-tex="C_i"></span> <span data-vi="có hạn ngạch nguyên">has integer quotas</span> <span data-tex="0\le\ell_i\le u_i\le |C_i|."></span></p>
       <p><span data-vi="Chi phí chọn đỉnh">The cost of selecting vertex</span> <span data-tex="v"></span> <span data-vi="là">is</span> <span data-tex="c_v\ge 0."></span></p>
       <div class="intro-reveal">
-        <p><span data-tex="\sigma(S)"></span> <span data-vi="là số đỉnh được kích hoạt kỳ vọng, kể cả các đỉnh nguồn.">is the expected number of active vertices, including the seeds.</span></p>
+        <p><span data-vi="Trong mô hình IC, tạo đồ thị">In the IC model, form graph</span> <span data-tex="g"></span> <span data-vi="bằng cách giữ mỗi cung">by retaining each arc</span> <span data-tex="e"></span> <span data-vi="độc lập với xác suất">independently with probability</span> <span data-tex="p_e."></span></p>
+        <div class="dsa-formula" data-tex="\sigma(S)=\mathbb{E}_g\!\left[\left|\mathrm{Reach}_g(S)\right|\right]."></div>
+        <p><span data-tex="\mathrm{Reach}_g(S)"></span> <span data-vi="gồm các đỉnh đi tới được từ">contains all vertices reachable from</span> <span data-tex="S"></span> <span data-vi="trong">in</span> <span data-tex="g"></span>, <span data-vi="kể cả các đỉnh nguồn.">including the seeds.</span></p>
         <ul>
           <li><span data-vi="Chuẩn hóa">Normalized</span> <span data-tex="\sigma(\varnothing)=0"></span></li>
           <li><span data-vi="Đơn điệu">Monotone</span> <span data-tex="A\subseteq B\Rightarrow\sigma(A)\le\sigma(B)"></span></li>
