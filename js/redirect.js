@@ -10,7 +10,7 @@ if (document.documentElement.dataset.page === 'redirect') {
     'LTC-functions.html', 'LTC-operators.html', 'LTC-pointers.html',
     'LTC-struct.html', 'LTC-introduction.html',
     'NCS-Csonet2026.html', 'NCS-Csonet2026-note.html', 'NCS-fairIM.html',
-    'NCS-Soict2026.html', 'NCS-Soict2026-note.html', 'NCS-Soict2026-vi.pdf',
+    'NCS-Soict2026.html', 'NCS-Soict2026-note.html',
     'assets/code-simulation.html', 'assets/dsa-linked-lists/simulation.html',
     'assets/dsa-sort/counting-simulation/index.html',
     'assets/dsa-sort/selection-simulation/index.html'
