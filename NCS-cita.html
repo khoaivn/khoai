@@ -49,39 +49,34 @@
   </div>
   <aside class="speaker-notes"><span data-vi="Hạn ngạch áp dụng cho người phát tờ rơi, không áp dụng cho người nhận.">Quotas apply to recruiters, not recipients.</span></aside>
 </section>
-<section class="slide" data-title="Problem definition" data-vi-title="Định nghĩa bài toán" data-time="1:15">
-  <h2 data-vi="Định nghĩa bài toán">Problem definition</h2>
+<section class="slide" data-title="Problem definition" data-vi-title="Định nghĩa bài toán" data-time="1:15" data-section="problem">
+  <h2><span data-vi="Định nghĩa bài toán">Problem definition</span></h2>
   <div class="formulation">
     <div>
-      <p><span data-vi="Đồ thị có hướng">Directed graph</span> <span data-tex="G=(V,E),\ V=C_1\sqcup\cdots\sqcup C_K."></span></p>
-      <p><span data-vi="Nhóm">Group</span> <span data-tex="C_i"></span> <span data-vi="có hạn ngạch nguyên">has integer quotas</span> <span data-tex="0\le\ell_i\le u_i\le |C_i|."></span></p>
-      <p><span data-vi="Chi phí chọn đỉnh">The cost of selecting vertex</span> <span data-tex="v"></span> <span data-vi="là">is</span> <span data-tex="c_v\ge 0."></span></p>
-      <div class="intro-reveal">
-        <p><span data-vi="Trong mô hình IC, tạo đồ thị">In the IC model, form graph</span> <span data-tex="g"></span> <span data-vi="bằng cách giữ mỗi cung">by retaining each arc</span> <span data-tex="e"></span> <span data-vi="độc lập với xác suất">independently with probability</span> <span data-tex="p_e."></span></p>
-        <div class="dsa-formula" data-tex="\sigma(S)=\mathbb{E}_g\!\left[\left|\mathrm{Reach}_g(S)\right|\right]."></div>
-        <p><span data-tex="\mathrm{Reach}_g(S)"></span> <span data-vi="gồm các đỉnh đi tới được từ">contains all vertices reachable from</span> <span data-tex="S"></span> <span data-vi="trong">in</span> <span data-tex="g"></span>, <span data-vi="kể cả các đỉnh nguồn.">including the seeds.</span></p>
-        <ul>
-          <li><span data-vi="Chuẩn hóa">Normalized</span> <span data-tex="\sigma(\varnothing)=0"></span></li>
-          <li><span data-vi="Đơn điệu">Monotone</span> <span data-tex="A\subseteq B\Rightarrow\sigma(A)\le\sigma(B)"></span></li>
-          <li><span data-vi="Lợi ích biên giảm dần (submodular)">Diminishing returns (submodular)</span>
-            <div data-tex="A\subseteq B,\ v\notin B\Rightarrow\Delta\sigma(v\mid A)\ge\Delta\sigma(v\mid B)"></div>
-          </li>
-        </ul>
-      </div>
+      <p><span data-vi="Cho một đồ thị">Consider a graph</span> <span data-tex="G=(V,E)."></span></p>
+      <p><span data-vi="Tập các đỉnh">The vertex set</span> <span data-tex="V"></span> <span data-vi="được phân hoạch thành">is partitioned into</span> <span data-tex="K"></span> <span data-vi="nhóm">groups</span> <span data-tex="C_1,\ldots,C_K."></span></p>
+      <p><span data-vi="Mỗi">Each</span> <span data-tex="C_i"></span> <span data-vi="có giới hạn dưới">has lower quota</span> <span data-tex="\ell_i"></span> <span data-vi="và giới hạn trên">and upper quota</span> <span data-tex="u_i."></span></p>
+      <p><span data-vi="Chi phí">Cost</span> <span data-tex="c_v\ge 0"></span> <span data-vi="cho mỗi">for each</span> <span data-tex="v\in V"></span>.</p>
+      <p><span data-vi="Hàm lợi ích">Benefit function</span> <span data-tex="\sigma:2^V\to\mathbb R_{\ge 0}"></span>.</p>
+      <div class="dsa-formula" data-tex="\sigma(S)=\mathbb{E}_g[|\mathrm{Reach}_g(S)|]"></div>
+      <p><span data-vi="Hàm">Function</span> <span data-tex="\sigma"></span> <span data-vi="có các tính chất">has the following properties</span></p>
+      <ul>
+        <li><span data-vi="Chuẩn hoá">Normalized</span> <span data-tex="\sigma(\varnothing)=0"></span></li>
+        <li><span data-vi="Đơn điệu">Monotone</span> <span data-tex="A\subseteq B\Rightarrow \sigma(A)\le \sigma(B)"></span></li>
+        <li><span>Submodular</span>
+          <span data-tex="A\subseteq B,\ v\notin B\Rightarrow\Delta \sigma(v\mid A)\ge\Delta \sigma(v\mid B)"></span>
+        </li>
+      </ul>
     </div>
     <div>
-      <div class="intro-reveal">
-        <p><span data-vi="Tìm tập đỉnh nguồn">Find a seed set</span> <span data-tex="S\subseteq V"></span> <span data-vi="thỏa mãn hạn ngạch của từng nhóm">that satisfies each group’s quotas</span></p>
-        <div data-tex="\ell_i\le |S\cap C_i|\le u_i,\quad i=1,\ldots,K."></div>
-      </div>
-      <div class="intro-reveal">
-        <p data-vi="Mục tiêu là tối đa hóa ảnh hưởng ròng.">Maximize net influence.</p>
-        <div data-tex="\displaystyle\max_{S}\;\pi(S),\quad \pi(S)=\left\{\sigma(S)-\sum_{v\in S}c_v\right\}."></div>
-      </div>
-      <p class="intro-reveal" data-vi="Ảnh hưởng ròng vẫn có tính submodular nhưng có thể âm và không đơn điệu. Chọn thêm một đỉnh làm giảm ảnh hưởng ròng nếu chi phí vượt quá độ lan truyền tăng thêm.">Net influence remains submodular but can be negative and nonmonotone. Adding a seed reduces net influence when its cost exceeds the extra spread.</p>
+      <p style="color:var(--teal)"><span data-vi="Hãy tìm tập">Find a set</span> <span data-tex="S\subseteq V"></span> <span data-vi="sao cho">such that</span></p>
+      <div class="eq" data-tex="\ell_i\le |S\cap C_i|\le u_i,\qquad i=1,\ldots,K"></div>
+      <p data-vi="với hàm mục tiêu">with objective</p>
+      <div class="eq" data-tex="\displaystyle\max_{S}\left\{\sigma(S)-\sum_{v\in S}c_v\right\}"></div>
+      <p data-vi="Hàm mục tiêu vẫn có tính submodular nhưng có thể không đơn điệu và nhận giá trị âm.">The objective remains submodular but may be nonmonotone and take negative values.</p>
     </div>
   </div>
-  <aside class="speaker-notes"><span data-vi="Δσ(v | A) là độ lan truyền tăng thêm khi chọn v sau A. Chi phí của v không đổi nên trừ chi phí này ở cả hai vế vẫn giữ tính lợi ích biên giảm dần.">Δσ(v | A) is the extra spread from adding v to A. Subtracting the same cost on both sides preserves diminishing returns.</span></aside>
+  <aside class="speaker-notes"><span data-vi="Chi phí của mỗi phần tử không phụ thuộc vào tập đã chọn. Trừ cùng một chi phí ở hai vế vẫn giữ bất đẳng thức lợi ích biên giảm dần.">An element costs the same regardless of the current set. Subtracting that cost from both sides preserves diminishing returns.</span> (Pham et al., §§3–4)</aside>
 </section>
 <section class="slide" data-title="Independent cascades" data-vi-title="Mô hình lan truyền độc lập" data-time="—">
   <h2 data-vi="Mô hình lan truyền độc lập">Independent cascades</h2>
