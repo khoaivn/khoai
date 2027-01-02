@@ -200,6 +200,10 @@
     background: #bae0d7;
   }
 
+  .sort-body:has(.intro-structures) p {
+    text-wrap: balance;
+  }
+
   .intro-structures {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -217,72 +221,26 @@
     min-height: 160px;
     padding: 12px 0;
     border-top: 2px solid #a9c8c4;
-    font-size: 25px;
+    font-size: 24px;
   }
 
-  .intro-cells {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--teal);
+  .intro-structures svg {
+    width: 240px;
+    max-width: 100%;
+    fill: #e6f3ed;
+    stroke: #78a9a5;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  .intro-cells b,
-  .intro-tree b {
-    display: grid;
-    width: 41px;
-    height: 36px;
-    place-items: center;
-    border: 1px solid #a9c8c4;
-    border-radius: 4px;
-    background: #e2f0eb;
-    color: var(--ink);
+  .intro-structures use {
+    stroke: none;
   }
 
-  .intro-stack {
-    flex-direction: column;
-  }
-
-  .intro-stack b {
-    width: 88px;
-    height: 30px;
-  }
-
-  .intro-tree {
-    display: grid;
-    justify-items: center;
-    gap: 18px;
-  }
-
-  .intro-tree b {
-    width: 36px;
-    border-radius: 50%;
-  }
-
-  .intro-tree > div {
-    position: relative;
-    display: flex;
-    gap: 38px;
-  }
-
-  .intro-tree > div::before,
-  .intro-tree > div::after {
-    content: "";
-    position: absolute;
-    top: -9px;
-    width: 32px;
-    height: 2px;
-    background: var(--teal);
-  }
-
-  .intro-tree > div::before {
-    left: 22px;
-    transform: rotate(-36deg);
-  }
-
-  .intro-tree > div::after {
-    right: 22px;
-    transform: rotate(36deg);
+  .intro-links {
+    fill: none;
+    stroke: var(--teal);
   }
 
   .intro-array {
